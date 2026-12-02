@@ -4,10 +4,10 @@
   "description": "ASD-STE100 원칙을 한국어에 맞게 다시 쓴 글쓰기 규칙입니다. 답변과 보고는 결론 먼저, 개조식, 명사형 종결로 쓰고, 문서는 짧은 완결문으로 씁니다. 번역투와 AI slop 어휘를 지웁니다.",
   "version": "0.1.0",
   "author": {
-    "name": "moonhyojae"
+    "name": "MOON-HJ"
   },
-  "homepage": "https://github.com/moonhyojae/ASD-STE100-Ko",
-  "repository": "https://github.com/moonhyojae/ASD-STE100-Ko",
+  "homepage": "https://github.com/MOON-HJ/ASD-STE100-Ko",
+  "repository": "https://github.com/MOON-HJ/ASD-STE100-Ko",
   "license": "MIT",
   "keywords": [
     "technical-writing",

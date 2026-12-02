@@ -1,22 +1,28 @@
 # ASD-STE100-Ko
 
-ASD-STE100-Ko는 LLM이 한국어 답변과 문서를 짧고 정확하게 쓰게 하는 에이전트 스킬입니다. 규칙은 ASD-STE100(항공 정비 매뉴얼에 쓰는 통제 영어)의 원칙을 한국어 문법에 맞게 다시 썼습니다. 채팅 답변과 작업 보고에는 결론을 먼저 쓰고 항목을 명사형으로 끝내는 개조식 형식을 더했습니다. 번역투와 AI slop 어휘(AI 글에 흔한 빈말)는 목록으로 정해 지웁니다. 말투만 바꾸는 스타일 지시와 달리 규칙마다 번호가 있고, 린터가 위반을 셉니다. Claude Code와 Codex에 플러그인으로 설치하거나, 설치 없이 규칙 파일만 읽게 해도 됩니다.
+ASD-STE100-Ko는 LLM이 한국어 답변과 문서를 짧고 정확하게 쓰게 하는 에이전트 스킬입니다. 규칙의 뿌리는 ASD-STE100입니다. ASD-STE100은 항공 정비 매뉴얼에 쓰는 통제 영어입니다. 이 스킬은 그 원칙을 한국어 문법에 맞게 다시 썼습니다.
+
+채팅 답변과 작업 보고에는 개조식을 더했습니다. 개조식은 결론을 먼저 쓰고 항목을 명사형으로 끝내는 형식입니다. AI slop 어휘는 AI 글에 흔한 빈말입니다. 스킬은 번역투와 AI slop 어휘를 목록으로 정해 지웁니다.
+
+말투만 바꾸는 스타일 지시와 달리 규칙마다 번호가 있습니다. 린터는 규칙 위반을 셉니다. Claude Code와 Codex에는 이 스킬을 플러그인으로 설치할 수 있습니다. 설치하지 않고 에이전트에게 규칙 파일만 읽게 할 수 있습니다.
 
 ## 설치 없이 사용하기
 
-에이전트에게 이 레포 주소를 주고 규칙을 따르게 해도 됩니다. 이 절은 그때 에이전트가 읽을 지시입니다.
+에이전트에게 이 레포 주소를 주면 설치 없이 규칙을 쓸 수 있습니다. 이 절은 그때 에이전트가 읽을 지시입니다.
 
 사용자가 설치 없이 이 레포의 규칙으로 글을 쓰라고 하면 이 절을 따르세요. 규칙 원문은 아래 주소에 있습니다:
 
 ```text
-https://raw.githubusercontent.com/moonhyojae/ASD-STE100-Ko/main/skills/asd-ste100-ko/SKILL.md
+https://raw.githubusercontent.com/MOON-HJ/ASD-STE100-Ko/main/skills/asd-ste100-ko/SKILL.md
 ```
 
-1. 위 주소에서 `SKILL.md`를 끝까지 읽으세요. 도구가 원문 대신 요약을 주면 `curl`로 원문을 받으세요.
-2. `SKILL.md`의 `references/` 경로는 `SKILL.md`가 있는 디렉터리를 기준으로 읽으세요.
-3. GitHub의 `blob` 주소를 쓰지 마세요. `blob` 주소는 원문 대신 HTML 페이지를 줍니다.
+GitHub의 `blob` 주소를 쓰지 마세요. `blob` 주소는 원문 대신 HTML 페이지를 줍니다.
 
-설치하지 않으면 훅이 동작하지 않습니다. 훅은 정해진 때에 에이전트가 자동으로 실행하는 스크립트입니다. 그래서 다음 일을 직접 하세요:
+1. 위 주소에서 `SKILL.md`를 끝까지 읽으세요.
+2. 도구가 원문 대신 요약을 주면 `curl`로 원문을 받으세요.
+3. `SKILL.md`의 `references/` 경로는 `SKILL.md`가 있는 디렉터리를 기준으로 읽으세요.
+
+훅은 정해진 때에 에이전트가 자동으로 실행하는 스크립트입니다. 설치하지 않으면 훅이 동작하지 않습니다. 그래서 다음 일을 직접 하세요:
 
 - 대화를 요약해 줄인 뒤에는 `SKILL.md`를 다시 읽으세요.
 - 글을 내기 전에 `SKILL.md`의 "내기 전 자가 점검"을 하세요.
@@ -26,39 +32,75 @@ https://raw.githubusercontent.com/moonhyojae/ASD-STE100-Ko/main/skills/asd-ste10
 
 ### Claude Code
 
-```bash
-claude plugin marketplace add moonhyojae/ASD-STE100-Ko
-claude plugin install asd-ste100-ko@asd-ste100-ko
-```
+다음 명령은 `claude` CLI가 있는 셸에서 실행하세요.
 
-로컬 체크아웃에서 설치하려면 경로로 마켓플레이스를 더하세요:
+1. 마켓플레이스를 더하세요:
 
-```bash
-claude plugin marketplace add /Users/moon.bbros/Develop/ASD-STE100-Ko
-claude plugin install asd-ste100-ko@asd-ste100-ko
-```
+   ```bash
+   claude plugin marketplace add MOON-HJ/ASD-STE100-Ko
+   ```
 
-설치한 뒤 새 세션부터 스킬과 훅이 동작합니다. 출력 스타일을 쓰려면 `/config`의 Output style에서 `asd-ste100-ko`를 고르세요.
+2. 플러그인을 설치하세요:
 
-지우려면 다음 명령을 실행하세요:
+   ```bash
+   claude plugin install asd-ste100-ko@asd-ste100-ko
+   ```
 
-```bash
-claude plugin uninstall asd-ste100-ko@asd-ste100-ko
-claude plugin marketplace remove asd-ste100-ko
-```
+3. 새 세션을 여세요. 스킬과 훅은 새 세션부터 동작합니다.
+
+로컬 체크아웃에서 설치하려면 1단계 대신 다음 두 단계를 하세요:
+
+1. 레포를 clone하세요:
+
+   ```bash
+   git clone https://github.com/MOON-HJ/ASD-STE100-Ko.git
+   ```
+
+2. clone한 경로로 마켓플레이스를 더하세요. `<레포를 clone한 경로>`를 실제 경로로 바꾸세요:
+
+   ```bash
+   claude plugin marketplace add <레포를 clone한 경로>
+   ```
+
+그다음 위의 2단계와 3단계를 그대로 하세요.
+
+출력 스타일을 쓰려면 `/config`의 Output style에서 `asd-ste100-ko`를 고르세요.
+
+플러그인을 지우려면 다음 순서로 실행하세요:
+
+1. 플러그인을 지우세요:
+
+   ```bash
+   claude plugin uninstall asd-ste100-ko@asd-ste100-ko
+   ```
+
+2. 마켓플레이스를 지우세요:
+
+   ```bash
+   claude plugin marketplace remove asd-ste100-ko
+   ```
 
 ### Codex
 
-Codex는 `.codex-plugin/plugin.json`과 `.agents/plugins/marketplace.json`을 읽습니다. 세션 시작 훅은 `.codex-plugin/hooks.json`에 있습니다.
+Codex는 `.codex-plugin/plugin.json`과 `.agents/plugins/marketplace.json`을 읽습니다. Codex용 SessionStart 훅은 `.codex-plugin/hooks.json`에 있습니다.
 
-```bash
-codex plugin marketplace add moonhyojae/ASD-STE100-Ko
-codex plugin add asd-ste100-ko@asd-ste100-ko
-```
+아래 두 명령은 아직 실행하지 않았습니다. 그래서 동작은 확인 필요입니다. 다음 명령은 `codex` CLI가 있는 셸에서 실행하세요.
 
-위 두 명령은 실행해 본 적이 없습니다. 그래서 동작은 확인 필요입니다. Codex는 훅을 처음 실행하기 전에 그 훅을 믿을지 묻습니다. 승인하려면 Codex에서 `/hooks`를 여세요.
+1. 마켓플레이스를 더하세요:
 
-Codex에서는 세션 시작 훅만 동작합니다. 파일 점검 훅과 답변 점검 훅은 Claude Code에서만 동작합니다.
+   ```bash
+   codex plugin marketplace add MOON-HJ/ASD-STE100-Ko
+   ```
+
+2. 플러그인을 더하세요:
+
+   ```bash
+   codex plugin add asd-ste100-ko@asd-ste100-ko
+   ```
+
+Codex는 훅을 처음 실행하기 전에 그 훅을 믿을지 묻습니다. 훅을 승인하려면 Codex에서 `/hooks`를 여세요.
+
+Codex에서는 SessionStart 훅만 동작합니다. 파일 점검 훅과 답변 점검 훅은 Claude Code에서만 동작합니다.
 
 ## 구성 요소
 
@@ -71,7 +113,7 @@ Codex에서는 세션 시작 훅만 동작합니다. 파일 점검 훅과 답변
 | 5 | 출력 스타일 | SessionStart 훅과 같은 축약 규칙을 시스템 프롬프트에 넣습니다. | 선택 | 없음 |
 | 6 | 린터 CLI | 파일이나 답변의 규칙 위반을 JSON으로 셉니다. | 수동 | Python 3.9 이상 |
 
-두 점검 훅은 작업을 막지 않습니다. 파일 점검 훅은 한글 비율이 30% 미만인 파일과 `.claude/` 경로의 파일을 건너뜁니다. 코드 블록과 인라인 코드 안은 세지 않습니다.
+두 점검 훅은 작업을 막지 않습니다. 파일 점검 훅은 한글 비율이 30% 미만인 파일과 `.claude/` 경로의 파일을 건너뜁니다. 린터는 코드 블록과 인라인 코드 안을 세지 않습니다.
 
 ## 규칙 요약
 
@@ -123,14 +165,22 @@ Codex에서는 세션 시작 훅만 동작합니다. 파일 점검 훅과 답변
 
 ## 린터
 
-린터는 Python 3.9 이상의 표준 라이브러리만 씁니다. 레포 최상위에서 실행하세요:
+린터는 Python 3.9 이상의 표준 라이브러리만 씁니다. 다음 순서로 실행하세요:
 
-```bash
-PYTHONPATH=src python3 -m asd_ste100_ko 문서.md
-PYTHONPATH=src python3 -m asd_ste100_ko --type reply - < 답변.txt
-```
+1. 셸에서 레포 최상위 디렉터리로 이동하세요.
+2. 문서를 확인하려면 파일 경로를 넘기세요:
 
-출력은 JSON입니다. `hits`의 항목마다 줄 번호, 규칙 번호, 강도, 문구가 있습니다. 다음은 답변 한 줄을 점검한 출력의 앞부분입니다:
+   ```bash
+   PYTHONPATH=src python3 -m asd_ste100_ko 문서.md
+   ```
+
+3. 답변을 확인하려면 `--type reply`를 붙이고 답변을 stdin으로 넘기세요:
+
+   ```bash
+   PYTHONPATH=src python3 -m asd_ste100_ko --type reply - < 답변.txt
+   ```
+
+출력은 JSON입니다. `hits`의 항목마다 줄 번호, 규칙 번호, 강도, 문구가 있습니다. 다음은 답변 한 줄을 확인한 출력의 앞부분입니다:
 
 ```json
 {
@@ -149,20 +199,27 @@ PYTHONPATH=src python3 -m asd_ste100_ko --type reply - < 답변.txt
 }
 ```
 
-실제 출력의 `hits`에는 위반 4건이 모두 들어갑니다. 문서는 `errors_total`이 0이어야 합니다. 답변은 `visible_total`이 0이어야 합니다. `--gate error`를 붙이면 오류가 있을 때 종료 코드 1로 끝납니다.
+위 예시는 `hits`의 첫 항목만 보입니다. 실제 출력의 `hits`에는 위반 4건이 모두 있습니다. 문서는 `errors_total`이 0이어야 합니다. 답변은 `visible_total`이 0이어야 합니다. `--gate error`를 붙인 린터는 오류를 찾으면 종료 코드 1로 끝납니다.
 
-slop 목록은 `data/slop.json`에 있습니다. 단어 통일표는 `data/word-swaps.json`에 있습니다. 두 파일의 내용은 `references/`의 같은 이름 문서와 같습니다.
+slop 목록은 `data/slop.json`에 있습니다. `references/slop-list.md`는 같은 목록을 표로 보입니다. 단어 통일표는 `data/word-swaps.json`에 있습니다. `references/word-swaps.md`는 같은 표를 보입니다.
 
 ## 개발
 
-레포 최상위에서 다음 명령으로 테스트하세요:
+테스트는 레포 최상위 디렉터리에서 실행하세요.
 
-```bash
-node --test src/hooks/
-python3 -m unittest discover -s src/hooks -p 'test_*.py'
-```
+1. Node.js 테스트를 실행하세요:
 
-Python 테스트는 `evals/samples/`의 예시도 확인합니다. 준수 예시는 위반 0건을 내야 합니다. 위반 예시는 `evals/samples/expected.json`의 건수를 내야 합니다. 이 README와 `SKILL.md`도 린터의 오류 0건을 지켜야 합니다.
+   ```bash
+   node --test src/hooks/
+   ```
+
+2. Python 테스트를 실행하세요:
+
+   ```bash
+   python3 -m unittest discover -s src/hooks -p 'test_*.py'
+   ```
+
+Python 테스트는 `evals/samples/`의 예시도 확인합니다. 린터는 준수 예시에서 위반 0건을 내야 합니다. 위반 예시에서는 `evals/samples/expected.json`의 건수를 내야 합니다. 이 README와 `SKILL.md`에서도 린터는 오류 0건을 내야 합니다.
 
 ## 출처
 
