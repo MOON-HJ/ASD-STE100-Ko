@@ -1,0 +1,37 @@
+{
+  "name": "asd-ste100-ko",
+  "version": "0.1.0",
+  "description": "ASD-STE100 원칙을 한국어에 맞게 다시 쓴 글쓰기 규칙입니다. 답변과 보고는 결론 먼저, 개조식, 명사형 종결로 쓰고, 문서는 짧은 완결문으로 씁니다. 번역투와 AI slop 어휘를 지웁니다.",
+  "author": {
+    "name": "moonhyojae"
+  },
+  "homepage": "https://github.com/moonhyojae/ASD-STE100-Ko",
+  "repository": "https://github.com/moonhyojae/ASD-STE100-Ko",
+  "license": "MIT",
+  "keywords": [
+    "technical-writing",
+    "korean",
+    "plain-language",
+    "ste",
+    "asd-ste100",
+    "report-format"
+  ],
+  "skills": "./skills/",
+  "hooks": "./.codex-plugin/hooks.json",
+  "interface": {
+    "displayName": "ASD-STE100-Ko",
+    "shortDescription": "한국어 답변과 문서를 ASD-STE100 원칙으로 씁니다.",
+    "longDescription": "답변과 보고는 결론 먼저, 개조식, 명사형 종결로 쓰게 합니다. 문서는 짧은 완결문으로 쓰게 합니다. 세션마다 축약 규칙을 불러옵니다.",
+    "developerName": "moonhyojae",
+    "category": "Productivity",
+    "capabilities": [
+      "Write"
+    ],
+    "websiteURL": "https://github.com/moonhyojae/ASD-STE100-Ko",
+    "defaultPrompt": [
+      "이 보고를 ASD-STE100-Ko 형식으로 고쳐 주세요.",
+      "이 문서를 ASD-STE100-Ko 규칙으로 확인해 주세요.",
+      "이 PR 본문을 ASD-STE100-Ko 문서 규칙으로 써 주세요."
+    ]
+  }
+}

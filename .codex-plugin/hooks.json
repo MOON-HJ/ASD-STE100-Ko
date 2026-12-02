@@ -1,0 +1,19 @@
+{
+  "description": "Codex 세션마다 ASD-STE100-Ko 규칙을 불러옵니다.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"${PLUGIN_ROOT}\" ] && node \"${PLUGIN_ROOT}/src/hooks/asd-ste100-ko-activate.js\" || true",
+            "timeout": 5,
+            "statusMessage": "ASD-STE100-Ko 규칙 불러오는 중",
+            "additionalContextLimit": 0
+          }
+        ]
+      }
+    ]
+  }
+}

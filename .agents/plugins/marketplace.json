@@ -1,0 +1,16 @@
+{
+  "name": "asd-ste100-ko",
+  "interface": {
+    "displayName": "ASD-STE100-Ko"
+  },
+  "plugins": [
+    {
+      "name": "asd-ste100-ko",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

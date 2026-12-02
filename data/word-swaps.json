@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "entries": [
+    {"id": "error", "rule": "C12", "avoid": "에러", "use": "오류", "note": "오류 문구를 인용할 때는 원문 그대로", "regex": "에러"},
+    {"id": "parameter", "rule": "C12", "avoid": "파라미터", "use": "매개변수", "note": "API 문서의 필드 이름은 영어 그대로", "regex": "파라미터"},
+    {"id": "user", "rule": "C12", "avoid": "유저", "use": "사용자", "note": "", "regex": "유저"},
+    {"id": "default", "rule": "C12", "avoid": "디폴트", "use": "기본값", "note": "붙여 씀", "regex": "디폴트"},
+    {"id": "deploy", "rule": "C12", "avoid": "디플로이", "use": "배포", "note": "", "regex": "디플로이"},
+    {"id": "merge", "rule": "C12", "avoid": "머지", "use": "병합", "note": "git 명령 문맥은 `merge` 그대로", "regex": "(?<![가-힣])머지"},
+    {"id": "directory", "rule": "C12", "avoid": "디렉토리", "use": "디렉터리", "note": "외래어 표기법", "regex": "디렉토리"},
+    {"id": "message", "rule": "C12", "avoid": "메세지", "use": "메시지", "note": "외래어 표기법", "regex": "메세지"},
+    {"id": "application", "rule": "C12", "avoid": "어플리케이션", "use": "애플리케이션", "note": "외래어 표기법", "regex": "어플리케이션"},
+    {"id": "release", "rule": "C12", "avoid": "릴리즈", "use": "릴리스", "note": "외래어 표기법", "regex": "릴리즈"},
+    {"id": "shell", "rule": "C12", "avoid": "쉘", "use": "셸", "note": "외래어 표기법", "regex": "(?<![가-힣])쉘"},
+    {"id": "config", "rule": "C2", "avoid": "컨피그, 구성", "use": "설정", "note": "파일 이름과 키는 영어 그대로", "regex": "컨피그"},
+    {"id": "check", "rule": "C2", "avoid": "체크하다, 검증하다, 점검하다", "use": "확인하다", "note": "\"입력값 검증\"처럼 굳은 용어는 유지", "regex": "체크(하|해|했|합)"},
+    {"id": "repository", "rule": "C2", "avoid": "레포, 레포지토리 섞어 쓰기", "use": "한 문서에서 하나로 통일", "note": "둘 다 허용", "regex": null},
+    {"id": "reviewer", "rule": "C12", "avoid": "", "use": "리뷰어", "note": "그대로 씀", "regex": null},
+    {"id": "identifier", "rule": "C8", "avoid": "리액트, 플레이라이트, 지라, 슬랙", "use": "React, Playwright, Jira, Slack", "note": "제품 이름과 라이브러리는 영어 그대로", "regex": "리액트|플레이라이트|(?<![가-힣])지라(?![가-힣])|슬랙"}
+  ]
+}

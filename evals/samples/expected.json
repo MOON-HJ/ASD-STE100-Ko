@@ -1,0 +1,55 @@
+{
+  "doc-compliant.md": {
+    "type": "doc",
+    "errors_total": 0,
+    "warnings_total": 0,
+    "checks": {}
+  },
+  "doc-violations.md": {
+    "type": "doc",
+    "errors_total": 14,
+    "warnings_total": 4,
+    "checks": {
+      "bold_lead": 1,
+      "by_agent": 1,
+      "double_passive": 1,
+      "em_dash": 1,
+      "emoji": 1,
+      "exclamation": 1,
+      "hedge": 1,
+      "if_word": 1,
+      "nominal_ending": 1,
+      "progressive": 1,
+      "semicolon": 1,
+      "sentence_length": 1,
+      "slop": 4,
+      "word_swap": 2
+    }
+  },
+  "reply-compliant.txt": {
+    "type": "reply",
+    "errors_total": 0,
+    "warnings_total": 0,
+    "visible_total": 0,
+    "checks": {}
+  },
+  "reply-violations.txt": {
+    "type": "reply",
+    "errors_total": 17,
+    "warnings_total": 1,
+    "visible_total": 14,
+    "checks": {
+      "aside": 1,
+      "bold": 1,
+      "bullet_ending": 3,
+      "closer": 1,
+      "em_dash": 1,
+      "emoji": 1,
+      "exclamation": 2,
+      "narration": 1,
+      "opener": 1,
+      "slop": 5,
+      "table_index": 1
+    }
+  }
+}

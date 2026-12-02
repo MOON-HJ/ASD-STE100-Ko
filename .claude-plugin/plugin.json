@@ -1,0 +1,58 @@
+{
+  "name": "asd-ste100-ko",
+  "displayName": "ASD-STE100-Ko",
+  "description": "ASD-STE100 원칙을 한국어에 맞게 다시 쓴 글쓰기 규칙입니다. 답변과 보고는 결론 먼저, 개조식, 명사형 종결로 쓰고, 문서는 짧은 완결문으로 씁니다. 번역투와 AI slop 어휘를 지웁니다.",
+  "version": "0.1.0",
+  "author": {
+    "name": "moonhyojae"
+  },
+  "homepage": "https://github.com/moonhyojae/ASD-STE100-Ko",
+  "repository": "https://github.com/moonhyojae/ASD-STE100-Ko",
+  "license": "MIT",
+  "keywords": [
+    "technical-writing",
+    "korean",
+    "plain-language",
+    "ste",
+    "asd-ste100",
+    "report-format"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/src/hooks/asd-ste100-ko-activate.js\"",
+            "timeout": 5,
+            "statusMessage": "ASD-STE100-Ko 규칙 불러오는 중"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/src/hooks/lint_hook.py\"",
+            "timeout": 10,
+            "statusMessage": "ASD-STE100-Ko 파일 점검 중"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/src/hooks/lint_hook.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
